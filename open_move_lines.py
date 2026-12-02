@@ -272,7 +272,7 @@ class OpenMoveLinesReport(AccountReportsPDFReport):
         last_key = None
         balance = _ZERO
         sequence = 0
-        for group_lines in grouped_slice(line_ids):
+        for group_lines in grouped_slice(line_ids, count=1000):
             checker.check()
             for line in Line.browse(group_lines):
                 party = cls._resolved_party(line, Invoice)
