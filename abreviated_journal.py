@@ -164,7 +164,7 @@ class AbreviatedJournalReport(AccountReportsPDFReport):
                 ], order=[('start_date', 'ASC')])
         for period in periods:
             all_accounts = {}
-            for sub_ids in grouped_slice(account_ids):
+            for sub_ids in grouped_slice(account_ids, count=1000):
                 red_sql = reduce_ids(table_a.id, sub_ids)
                 cursor.execute(*table_a.join(table_c,
                         condition=(table_c.left >= table_a.left)
